@@ -1,0 +1,21 @@
+{
+  "intents": [
+    ["drift", "\\b(drift\\w*|shift\\w*|trend\\w*|creep\\w*)\\b"],
+    ["worst_wafers", "\\b(worst|lowest|bottom)\\b.*\\bwafers?\\b"],
+    ["pareto", "\\b(pareto|bins?|fail\\w*|defects?)\\b"],
+    ["yield", "\\b(yields?|pass rate)\\b"]
+  ],
+  "params": [
+    ["vth", "\\b(vth|threshold voltage)\\b"],
+    ["iddq", "\\b(iddq|leakage current|standby current)\\b"],
+    ["fmax", "\\b(fmax|frequency)\\b"]
+  ],
+  "entities": {
+    "lot": "\\b(?:lot\\s*l?|l)0*(\\d+)\\b",
+    "wafer": "\\b(?:wafer\\s*w?|w)0*(\\d+)\\b",
+    "product": "\\bsyn-?([a-z])\\b",
+    "tester": "\\b(?:tester\\s*t?|t)0*(\\d+)\\b",
+    "limit": "\\b(?:worst|lowest|bottom|top)\\s+(\\d+)\\b"
+  },
+  "unsupported": "\\b(today|yesterday|week\\w*|month\\w*|year\\w*|since|between|compare|versus|vs|not|except|without|excluding)\\b"
+}

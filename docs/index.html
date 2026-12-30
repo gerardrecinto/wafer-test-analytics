@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yield, Pareto and parameter drift over synthetic wafer test data, with plain-language questions.">
+  <title>Wafer test analytics (synthetic data)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <h1>Wafer test analytics</h1>
+    <p>Yield, fail Pareto and parameter drift across 8 lots. <strong>All data is synthetic</strong>, generated from a fixed seed.</p>
+    <p id="mode" class="muted">Loading data.</p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask a question</h2>
+      <form id="ask">
+        <label for="q">Question</label>
+        <div class="row">
+          <input id="q" maxlength="300" autocomplete="off" placeholder="pareto for lot 3 wafer 4">
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Examples">
+        <button type="button">yield by lot</button>
+        <button type="button">worst 3 wafers</button>
+        <button type="button">pareto for lot 3 wafer 4</button>
+        <button type="button">iddq drift</button>
+        <button type="button">vth trend on tester T1</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="answer"></div>
+    </section>
+    <section aria-labelledby="yield-h">
+      <h2 id="yield-h">Yield</h2>
+      <label>Lot <select id="yield-lot"><option value="">all lots</option></select></label>
+      <div id="yield"></div>
+    </section>
+    <section aria-labelledby="pareto-h">
+      <h2 id="pareto-h">Fail Pareto</h2>
+      <label>Lot <select id="pareto-lot"><option value="">all lots</option></select></label>
+      <div id="pareto"></div>
+    </section>
+    <section aria-labelledby="drift-h">
+      <h2 id="drift-h">Parameter drift</h2>
+      <label>Parameter <select id="drift-param"></select></label>
+      <p class="muted">Lot mean against the first 3 lots, in die sigma. Flagged at 0.5 sigma or more.</p>
+      <div id="drift"></div>
+    </section>
+    <section aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p>Rules turn a question into an intent and a few allowlisted values. Those pick one of the fixed, read-only queries. Question text never reaches SQL, and no model runs on this page.</p>
+      <p><a href="https://github.com/gerardrecinto/wafer-test-analytics">Source, API, tests and trade-offs</a></p>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
