@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --bg: #f7f8fa; --card: #fff; --ink: #17202a; --muted: #4f5b67;
+  --line: #d5dbe1; --bar: #1f6feb; --flag: #b42318; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f141a; --card: #171e26; --ink: #e8edf2; --muted: #a9b5c1; --line: #2c3743;
+    --bar: #6ea8ff; --flag: #ff8a80; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+header, main { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { margin: 0 0 .25rem; font-size: 1.7rem; }
+h2 { margin-top: 0; font-size: 1.2rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1rem 0; min-width: 0; }
+a { color: var(--bar); }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: .5rem; background: var(--card); padding: .5rem; }
+input, select, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--muted);
+  border-radius: 8px; padding: .45rem .7rem; min-height: 2.75rem; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
+.row { display: flex; gap: .5rem; }
+.row input { flex: 1; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; margin-top: .75rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); font-size: .9rem; }
+th, td { text-align: left; padding: .2rem .4rem .2rem 0; font-weight: normal; white-space: nowrap; }
+thead th { font-size: .85rem; color: var(--muted); }
+td.plot { width: 100%; }
+.track { height: .8rem; background: var(--line); border-radius: 4px; overflow: hidden; }
+.fill { height: 100%; background: var(--bar); transform-origin: left; animation: grow .6s ease-out both; }
+.flag { color: var(--flag); font-weight: 600; }
+.flag .fill, tr.flagged .fill { background: var(--flag); }
+section { animation: rise .4s ease-out both; }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 30rem) { .opt { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
